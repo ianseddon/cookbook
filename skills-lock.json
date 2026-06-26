@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "skills": {
+    "convert-recipe": {
+      "source": "cooklang/cooklang-skills",
+      "sourceType": "github",
+      "skillPath": "skills/convert-recipe/SKILL.md",
+      "computedHash": "d394dc4b604f61b01ad49e09db9bbc6b925deb934b97dfa595dc0dc6cbc82a2b"
+    },
+    "create-recipe": {
+      "source": "cooklang/cooklang-skills",
+      "sourceType": "github",
+      "skillPath": "skills/create-recipe/SKILL.md",
+      "computedHash": "9575e023f0334295f1837ca0162bd117638d45cb44cbd09fcd20860aca0d5239"
+    },
+    "export-recipe": {
+      "source": "cooklang/cooklang-skills",
+      "sourceType": "github",
+      "skillPath": "skills/export-recipe/SKILL.md",
+      "computedHash": "58e402682aab74d24145fef3984b99066ebe3746c3d55fb6bb57e6e04de963b7"
+    },
+    "manage-pantry": {
+      "source": "cooklang/cooklang-skills",
+      "sourceType": "github",
+      "skillPath": "skills/manage-pantry/SKILL.md",
+      "computedHash": "b2988678deed867dbb422c65e4bc01f6efca113b6238b21187231a0de38c34cf"
+    },
+    "meal-plan": {
+      "source": "cooklang/cooklang-skills",
+      "sourceType": "github",
+      "skillPath": "skills/meal-plan/SKILL.md",
+      "computedHash": "5a7a787246d2c5a7b4ff63751c9ed29432a7336b60ef78fb3cff9ba3c92007d1"
+    },
+    "organize-collection": {
+      "source": "cooklang/cooklang-skills",
+      "sourceType": "github",
+      "skillPath": "skills/organize-collection/SKILL.md",
+      "computedHash": "a66e646be11d66dff4238638cc5aad26a97dd81e45d7ec09fa17065352d6b337"
+    },
+    "scale-recipe": {
+      "source": "cooklang/cooklang-skills",
+      "sourceType": "github",
+      "skillPath": "skills/scale-recipe/SKILL.md",
+      "computedHash": "2847ed1461de55c2c81b815f95994b1efa8db0c5246468d77d6f44eed9cd954c"
+    },
+    "search-recipes": {
+      "source": "cooklang/cooklang-skills",
+      "sourceType": "github",
+      "skillPath": "skills/search-recipes/SKILL.md",
+      "computedHash": "be91c7532a4ba3892dfd3b7ee77500cd6f07c2c70b414ab3878d5c7972485bdd"
+    },
+    "shopping-list": {
+      "source": "cooklang/cooklang-skills",
+      "sourceType": "github",
+      "skillPath": "skills/shopping-list/SKILL.md",
+      "computedHash": "7ff08c28096b40e7550de197a6e7d4eb608d094f227cf749433fd297c60b80b8"
+    },
+    "validate-recipes": {
+      "source": "cooklang/cooklang-skills",
+      "sourceType": "github",
+      "skillPath": "skills/validate-recipes/SKILL.md",
+      "computedHash": "4ecba71057353838c1c1d66e5bb25962205212b9980bcf9d5ea2a7a924e970d1"
+    }
+  }
+}
