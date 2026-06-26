@@ -1,0 +1,103 @@
+# Cookbook
+
+A personal recipe collection in [Cooklang](https://cooklang.org). Each recipe is a
+plain-text `.cook` file with machine-readable markup for ingredients, cookware, timers,
+and metadata.
+
+Recipes were imported from an Umami export (the original JSON lives in `umami/` for
+provenance) and converted to Cooklang with normalized metadata and full ingredient markup.
+
+## Structure
+
+Recipes are organized by **dish type** — each recipe has one obvious home. Cross-cutting
+attributes (meal-prep, instant-pot, source cookbook, key ingredients) are captured as
+**tags**, not folders, so nothing needs to be duplicated.
+
+```
+.
+├── breakfast/          oats, pancakes, scrambles, frittatas, burritos
+├── mains/              tofu dishes, curries, pizza, tarts, bowls, wraps
+├── soups-and-stews/    soups and stews
+├── salads/             salads and slaws
+├── sides/              fritters, kimchi, rice, potatoes, croquettes
+├── pasta/              pasta dishes, sauces, lasagne, mac & cheese
+├── desserts/           bars, brownies, teacakes, banana bread
+├── basics/             sauces, dressings, condiments, broths, staples
+├── config/
+│   └── aisle.conf      shopping-list aisle grouping (with synonyms)
+└── umami/              raw JSON export (source of truth / provenance)
+```
+
+## Metadata convention
+
+Every recipe uses YAML front matter with [canonical Cooklang keys](https://cooklang.org/docs/conventions/#canonical-metadata):
+
+```yaml
+---
+title: Black Pepper Tofu
+servings: 4
+course: main
+source:
+  name: Plenty
+  author: Yotam Ottolenghi
+  url: https://www.umami.recipes/recipe/GgaFVXhR0D14RUiE1DnD
+image: https://www.umami.recipes/api/image/...
+tags: [main, tofu, spicy]
+---
+```
+
+- **`title`** — recipe name.
+- **`servings`** — integer, used for scaling. (`cooklang` requires a plain number;
+  where a recipe yields a count/volume like "24 bars" or "6 cups", that detail is kept
+  as a `> Makes ...` note in the body.)
+- **`course`** — `breakfast` / `main` / `side` / `salad` / `soup` / `dessert`. Omitted
+  for condiments and staples.
+- **`source`** — where the recipe came from. The **nested form** captures the cookbook
+  (`source.name`), its author (`source.author`), and the original URL (`source.url`).
+  Author is filled for recognizable cookbooks (e.g. Ottolenghi titles → Yotam Ottolenghi,
+  The Korean Vegan → Joanne Lee Molinaro, Big Vegan Flavor / Rainbow Plant Life →
+  Nisha Vora) and omitted when unknown.
+- **`image`** — recipe photo URL, when available.
+- **`tags`** — lowercase, hyphenated. The first tag is always the dish type. Common
+  facet tags: `meal-prep`, `instant-pot`, `vegan`, plus key ingredients/styles
+  (`tofu`, `mushroom`, `spicy`, …).
+
+### Cooklang syntax used
+
+- Ingredients: `@salt`, `@ground black pepper{}`, `@bacon{1%kg}`, with prep notes in
+  parentheses: `@onion{1}(finely chopped)`.
+- Cookware: `#pot`, `#frying pan{}`.
+- Timers: `~{25%minutes}`.
+- Sections: `= Section Name =` for separately-prepared components (e.g. crust + filling).
+- Notes: lines beginning with `>` for tips, yields, and anecdotes.
+
+## Common tasks
+
+These use [CookCLI](https://cooklang.org/docs/getting-started-commands/) (`cook`).
+
+```sh
+# View a recipe (ingredients, cookware, steps)
+cook recipe "mains/Black Pepper Tofu.cook"
+
+# Scale a recipe to 8 servings while viewing
+cook recipe "mains/Black Pepper Tofu.cook" --scale 8
+
+# Shopping list for one or more recipes, grouped by store aisle
+cook shopping-list "mains/Black Pepper Tofu.cook" "soups-and-stews/Harira Soup.cook"
+
+# Shopping list for a whole folder, with scaling (e.g. triple)
+cook shopping-list mains/*.cook "desserts/Lemon Bars With Olive Oil and Sea Salt.cook:3"
+```
+
+The shopping-list aisle grouping is driven by `config/aisle.conf`. Edit that file to
+match your store's layout; use `|` to add synonyms so ingredient-name variants collapse
+onto one line.
+
+## Adding a recipe
+
+1. Create `<folder>/<Recipe Name>.cook` in the appropriate dish-type folder.
+2. Add front matter following the convention above (at minimum `title`; add `servings`,
+   `course`, `source`, `tags` where known).
+3. Write steps as paragraphs separated by blank lines, marking ingredients with `@`,
+   cookware with `#`, and timers with `~`.
+4. Validate it parses: `cook recipe "<folder>/<Recipe Name>.cook"`.
