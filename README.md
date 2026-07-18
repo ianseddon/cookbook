@@ -62,6 +62,33 @@ tags: [main, tofu, spicy]
   facet tags: `meal-prep`, `instant-pot`, `vegan`, plus key ingredients/styles
   (`tofu`, `mushroom`, `spicy`, …).
 
+### Canonical front matter keys
+
+Reference: <https://cooklang.org/docs/conventions/#canonical-metadata>. Keys supported
+across the Cooklang ecosystem (synonyms are comma-separated):
+
+| Key | Purpose | Example |
+| --- | --- | --- |
+| `source`, `source.name` | Where the recipe came from (URL or text, e.g. a book title) | `The Palomar Cookbook <urn:isbn:9781784720995>` |
+| `author`, `source.author` | Recipe author | `John Doe` |
+| `source.url` | Recipe URL (nested form) | `https://example.org/recipe` |
+| `servings`, `serves`, `yield` | How much the recipe makes; the leading number drives scaling, trailing text is shown as units | `2`, `15 cups worth` |
+| `course`, `category` | Meal category or course | `dinner` |
+| `locale` | ISO 639 language + optional ISO 3166 country dialect | `es_VE`, `en_GB`, `fr` |
+| `time required`, `time`, `duration` | Total prep + cook time (`HhMm` safest) | `45 minutes`, `1h30m` |
+| `prep time`, `time.prep` | Preparation time only | `2 hour 30 min` |
+| `cook time`, `time.cook` | Actual cooking time only | `10 minutes` |
+| `difficulty` | Difficulty level | `easy` |
+| `cuisine` | Cuisine of the recipe | `French` |
+| `diet` | Dietary suitability; single value or array | `gluten-free` |
+| `tags` | Descriptive tags (list) | `[2022, baking, summer]` |
+| `image`, `images`, `picture`, `pictures` | Recipe image URL or array of URLs | `https://example.org/image.jpg` |
+| `title` | Recipe title | `Uzbek Manti` |
+| `introduction`, `description` | Free-text notes about the recipe | |
+
+This repo is stricter than the ecosystem in one place: `servings` must be a plain
+integer so `cook doctor validate --strict` stays clean (see the convention above).
+
 ### Cooklang syntax used
 
 - Ingredients: `@salt`, `@ground black pepper{}`, `@bacon{1%kg}`, with prep notes in
