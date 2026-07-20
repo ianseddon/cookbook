@@ -23,6 +23,7 @@ attributes (meal-prep, instant-pot, source cookbook, key ingredients) are captur
 ├── pasta/              pasta dishes, sauces, lasagne, mac & cheese
 ├── desserts/           bars, brownies, teacakes, banana bread
 ├── basics/             sauces, dressings, condiments, broths, staples
+├── plans/              .menu meal-plan files (weekly plans referencing recipes)
 ├── config/
 │   └── aisle.conf      shopping-list aisle grouping (with synonyms)
 └── umami/              raw JSON export (source of truth / provenance)
@@ -119,6 +120,15 @@ cook shopping-list mains/*.cook "desserts/Lemon Bars With Olive Oil and Sea Salt
 The shopping-list aisle grouping is driven by `config/aisle.conf`. Edit that file to
 match your store's layout; use `|` to add synonyms so ingredient-name variants collapse
 onto one line.
+
+## Meal plans (`.menu` files)
+
+`plans/` holds [Cooklang menu files](https://cooklang.org/docs/conventions/#menu-files):
+sections per day (optionally dated `= Friday (2026-07-17) =`) whose steps are recipe
+references with serving counts, e.g. `@./mains/Sprouts & Tofu{4%servings}`. Files are
+named `<week-start-date> <Plan Name>.menu`. Generate a shopping list for a whole week
+with `cook shopping-list "plans/<file>.menu"`. Weekly Rainbow Plant Life meal plans are
+imported by the scheduled `rpl-weekly-meal-plan` Hermes job.
 
 ## Adding a recipe
 
