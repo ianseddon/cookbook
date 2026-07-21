@@ -1,0 +1,23 @@
+---
+title: Spring Veggies Meal Plan 3
+source:
+  name: Rainbow Plant Life Spring Veggies Meal Plan 3
+  author: Nisha Vora
+---
+
+> Rainbow Plant Life Spring Veggies Meal Plan 3.
+> Meal-prep components: Basil-Parsley Oil, Coleslaw Dressing, Cooked Lentils, Crunchy Stuff, Herby Yogurt Sauce, Soup Spices.
+
+= Day 1 =
+
+@./mains/Creamy Beans with Basil-Parsley Oil & Crunchy Stuff{4%servings}
+
+= Day 2 =
+
+@./mains/Marinated Snap Peas with Herby Yogurt Lentils{4%servings} \
+@./mains/Creamy Cabbage Slaw{4%servings}
+
+= Day 3 =
+
+@./soups-and-stews/Lemony Chickpea Soup with Dill{4%servings} \
+@./mains/Creamy Cabbage Slaw{4%servings}

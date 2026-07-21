@@ -1,0 +1,23 @@
+---
+title: Spring Veggies Meal Plan 2
+source:
+  name: Rainbow Plant Life Spring Veggies Meal Plan 2
+  author: Nisha Vora
+---
+
+> Rainbow Plant Life Spring Veggies Meal Plan 2.
+> Meal-prep components: Cooked Brown Rice, Noodle Sauce, Peanut Sauce, Sunny Orange Vinaigrette, Tempeh Crumbles, Tofu Cubes.
+
+= Day 1 =
+
+@./mains/Spring Rice Bowl with Sunny Orange Vinaigrette{4%servings} \
+@./mains/Sunny Cabbage-Carrot Slaw{4%servings}
+
+= Day 2 =
+
+@./mains/Baked Peanut Tofu with Broccoli & Edamame{4%servings} \
+@./mains/Sunny Cabbage-Carrot Slaw{4%servings}
+
+= Day 3 =
+
+@./salads/Rainbow Veggie Noodle Salad with Red Cabbage{4%servings}
