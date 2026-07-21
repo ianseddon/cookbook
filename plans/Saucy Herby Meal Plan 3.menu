@@ -1,0 +1,23 @@
+---
+title: Saucy Herby Meal Plan 3
+source:
+  name: Rainbow Plant Life Saucy Herby Meal Plan 3
+  author: Nisha Vora
+---
+
+> Rainbow Plant Life Saucy Herby Meal Plan 3.
+> Meal-prep components: Chickpea Salad, Dukkah, Hummus, Middle Eastern Spices.
+
+= Day 1 =
+
+@./salads/Creamy Chickpea Veggie Salad Sandwiches{4%servings} \
+@./salads/Hummus Crunch Salad{4%servings}
+
+= Day 2 =
+
+@./mains/One-Pot Rice with Peppers & Chickpeas{4%servings} \
+@./salads/Hummus Crunch Salad{4%servings}
+
+= Day 3 =
+
+@./mains/Za'atar Beans with Cauliflower & Hummus{4%servings}
