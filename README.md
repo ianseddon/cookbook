@@ -125,8 +125,10 @@ onto one line.
 
 `plans/` holds [Cooklang menu files](https://cooklang.org/docs/conventions/#menu-files):
 sections per day (optionally dated `= Friday (2026-07-17) =`) whose steps are recipe
-references with serving counts, e.g. `@./mains/Sprouts & Tofu{4%servings}`. Files are
-named `<week-start-date> <Plan Name>.menu`. Generate a shopping list for a whole week
+references with serving counts, e.g. `@./mains/Sprouts & Tofu{4%servings}`. Files for a
+scheduled week are named `<week-start-date> <Plan Name>.menu` with dated day sections;
+backfilled plans are named `<Plan Name>.menu` with `= Day N =` sections. Generate a
+shopping list for a whole week
 with `cook shopping-list "plans/<file>.menu"`. Weekly Rainbow Plant Life meal plans are
 imported by the scheduled `rpl-weekly-meal-plan` Hermes job.
 
