@@ -1,0 +1,23 @@
+---
+title: Global Flavors Meal Plan 2
+source:
+  name: Rainbow Plant Life Global Flavors Meal Plan 2
+  author: Nisha Vora
+---
+
+> Rainbow Plant Life Global Flavors Meal Plan 2.
+> Meal-prep components: Cooked White Rice, Drained Chickpeas, Harissa Blend, Lemon-Mustard Tahini Vinaigrette, Vegan Queso Sauce.
+
+= Day 1 =
+
+@./mains/Buffalo Chickpea Quesadillas{4%servings} \
+@./salads/Brussels & Kale Salad with Lemon-Tahini Vinaigrette{4%servings}
+
+= Day 2 =
+
+@./mains/Stewed Harissa Chickpeas with Dates and Yogurt Sauce{4%servings} \
+@./salads/Brussels & Kale Salad with Lemon-Tahini Vinaigrette{4%servings}
+
+= Day 3 =
+
+@./mains/Burrito Bowls with Beans, Queso, and Fajita Veggies{4%servings}
