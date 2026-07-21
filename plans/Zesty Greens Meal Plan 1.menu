@@ -1,0 +1,23 @@
+---
+title: Zesty Greens Meal Plan 1
+source:
+  name: Rainbow Plant Life Zesty Greens Meal Plan 1
+  author: Nisha Vora
+---
+
+> Rainbow Plant Life Zesty Greens Meal Plan 1.
+> Meal-prep components: Chickpea Spice Blend, Cooked Quinoa, Drained Chickpeas, Five Spice Tofu Blend, Ginger-Tahini Sauce, Parboiled Potatoes, Tofu Crumbles, Zesty Sauce.
+
+= Day 1 =
+
+@./pasta/Creamy Noodles with Five Spice Tofu{4%servings}
+
+= Day 2 =
+
+@./mains/Crispy Smashed Potatoes & White Beans{4%servings} \
+@./salads/Zesty Broccoli Salad{4%servings}
+
+= Day 3 =
+
+@./mains/Spiced Chickpeas and Toasty Quinoa{4%servings} \
+@./salads/Zesty Broccoli Salad{4%servings}
