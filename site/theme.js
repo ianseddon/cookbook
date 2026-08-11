@@ -6,7 +6,7 @@
   decorativeLabels.forEach((label) => {
     const text = label.firstChild;
     if (text?.nodeType === Node.TEXT_NODE) {
-      text.nodeValue = text.nodeValue.replace(/^[🍳🍽🥘👥⏱🔥🥗📝📖]\uFE0F?\s*/u, '');
+      text.nodeValue = text.nodeValue.replace(/^[🍳🍽🥘👥⏱🔥🥗📝📖📊🌍👤🔗]\uFE0F?\s*/u, '');
     }
   });
 })();

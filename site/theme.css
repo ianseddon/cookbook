@@ -512,3 +512,49 @@ html[data-preview-theme="ledger"] #menu-content .menu-section-body a.text-purple
   }
 
 }
+
+@media print {
+  html[data-preview-theme] {
+    --canvas: #fff;
+    --surface: #fff;
+    --surface-raised: #fff;
+    --line: #d1d5db;
+    --line-strong: #9ca3af;
+    --ink: #111827;
+    --muted: #374151;
+    --faint: #4b5563;
+    --accent: #111827;
+    --accent-soft: #fff;
+    color-scheme: light !important;
+    background: #fff !important;
+  }
+
+  html[data-preview-theme] body,
+  html[data-preview-theme] body.bg-gray-50,
+  html[data-preview-theme] .bg-gray-50,
+  html[data-preview-theme] .bg-white {
+    color: var(--ink) !important;
+    background: var(--canvas) !important;
+  }
+
+  html[data-preview-theme] .viewport {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html[data-preview-theme] main > div > .flex.items-center.justify-between h1,
+  html[data-preview-theme] main > div > .mb-8 h1 {
+    font-size: 1.5rem !important;
+  }
+
+  html[data-preview-theme="ledger"] main > div > div.grid:has(> div[class*="col-span-1"]):has(> div[class*="col-span-2"]) {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  html[data-preview-theme] .recipe-card img {
+    filter: none;
+  }
+}
