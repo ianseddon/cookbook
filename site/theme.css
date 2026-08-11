@@ -1,0 +1,514 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
+
+/* Midnight Ledger overrides for CookCLI's generated markup. */
+html[data-preview-theme] {
+  --canvas: #100f0d;
+  --surface: #171613;
+  --surface-raised: #1d1b17;
+  --line: #34312a;
+  --line-strong: #514b3f;
+  --ink: #eee9df;
+  --muted: #a29d92;
+  --faint: #777269;
+  --accent: #c8a568;
+  --accent-soft: #2b251a;
+  --serif: "Newsreader", Iowan Old Style, Baskerville, Georgia, serif;
+  --sans: "DM Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: dark;
+  background: var(--canvas);
+}
+
+html[data-preview-theme] body,
+html[data-preview-theme] body.bg-gray-50,
+html[data-preview-theme] .bg-gray-50 {
+  color: var(--ink) !important;
+  background: var(--canvas) !important;
+  font-family: var(--sans);
+}
+
+html[data-preview-theme] .viewport {
+  width: min(100% - 32px, 86rem) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 24px 0 72px !important;
+}
+
+html[data-preview-theme] .bg-white,
+html[data-preview-theme] .dark .bg-white {
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+}
+
+html[data-preview-theme] .text-gray-900,
+html[data-preview-theme] .text-gray-800,
+html[data-preview-theme] .text-gray-700,
+html[data-preview-theme] .dark .text-gray-900,
+html[data-preview-theme] .dark .text-gray-800,
+html[data-preview-theme] .dark .text-gray-700 {
+  color: var(--ink) !important;
+}
+
+html[data-preview-theme] .text-gray-600,
+html[data-preview-theme] .text-gray-500,
+html[data-preview-theme] .text-gray-400,
+html[data-preview-theme] .dark .text-gray-600,
+html[data-preview-theme] .dark .text-gray-500,
+html[data-preview-theme] .dark .text-gray-400 {
+  color: var(--muted) !important;
+}
+
+html[data-preview-theme] .border-gray-100,
+html[data-preview-theme] .border-gray-200,
+html[data-preview-theme] .border-gray-300,
+html[data-preview-theme] .border-purple-200,
+html[data-preview-theme] .dark .border-gray-200,
+html[data-preview-theme] .dark .border-gray-300,
+html[data-preview-theme] .dark .border-purple-200 {
+  border-color: var(--line) !important;
+}
+
+html[data-preview-theme] a {
+  color: inherit;
+}
+
+html[data-preview-theme] .viewport > nav {
+  position: sticky;
+  z-index: 40;
+  top: 12px;
+  margin-bottom: 56px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: color-mix(in srgb, var(--canvas) 88%, transparent) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(18px);
+}
+
+html[data-preview-theme] .viewport > nav > div {
+  padding: 10px 14px !important;
+}
+
+html[data-preview-theme] .viewport > nav > div > div > a:first-child {
+  display: flex !important;
+  min-width: max-content;
+  align-items: center;
+}
+
+html[data-preview-theme] .viewport > nav > div > div > a:first-child img {
+  display: none;
+}
+
+html[data-preview-theme] .viewport > nav > div > div > a:first-child::after {
+  content: "THE COOKBOOK";
+  color: var(--ink);
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.14em;
+}
+
+html[data-preview-theme] #search-container {
+  max-width: 34rem;
+}
+
+html[data-preview-theme] #search-container > div > svg {
+  color: var(--muted) !important;
+  stroke: currentColor !important;
+}
+
+html[data-preview-theme] #search-input,
+html[data-preview-theme] .dark #search-input {
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--ink) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-preview-theme] #search-input:focus,
+html[data-preview-theme] .dark #search-input:focus {
+  border-color: var(--accent) !important;
+  box-shadow: none !important;
+}
+
+html[data-preview-theme] #search-results,
+html[data-preview-theme] .dark #search-results,
+html[data-preview-theme] #more-dropdown {
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--ink) !important;
+  background: var(--surface-raised) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42) !important;
+}
+
+html[data-preview-theme] .nav-pill,
+html[data-preview-theme] .dark .nav-pill {
+  padding: 7px 10px !important;
+  border-radius: 0 !important;
+  color: var(--muted) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-preview-theme] .nav-pill.active,
+html[data-preview-theme] .dark .nav-pill.active,
+html[data-preview-theme] .nav-pill:hover,
+html[data-preview-theme] .dark .nav-pill:hover {
+  color: var(--accent) !important;
+  background: transparent !important;
+  transform: none !important;
+}
+
+html[data-preview-theme] button[onclick^="toggleTheme()"] {
+  display: none !important;
+}
+
+html[data-preview-theme] .viewport > nav button {
+  border-radius: 0 !important;
+  color: var(--muted) !important;
+  background: transparent !important;
+}
+
+html[data-preview-theme] .breadcrumb,
+html[data-preview-theme] main > div > nav {
+  margin-bottom: 22px !important;
+  font: 400 11px/1.4 var(--mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+html[data-preview-theme] h1.bg-gradient-to-r {
+  max-width: 19ch;
+  color: var(--ink) !important;
+  background: none !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  font-family: var(--serif);
+  font-weight: 500 !important;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+html[data-preview-theme] main > div > .flex.items-center.justify-between h1 {
+  font-size: clamp(2.8rem, 7vw, 5.8rem) !important;
+}
+
+html[data-preview-theme] .recipe-card {
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+html[data-preview-theme] .recipe-card::before {
+  display: none !important;
+}
+
+html[data-preview-theme] .recipe-card:hover {
+  border-color: var(--line-strong) !important;
+  background: var(--surface-raised) !important;
+  box-shadow: none !important;
+  transform: translateY(-2px) !important;
+}
+
+html[data-preview-theme] .recipe-card .h-48,
+html[data-preview-theme] .recipe-card .bg-gray-100 {
+  background: var(--surface-raised) !important;
+}
+
+html[data-preview-theme] .recipe-card img {
+  filter: saturate(0.65) contrast(1.04) brightness(0.84);
+}
+
+html[data-preview-theme] .recipe-card:hover img {
+  transform: none !important;
+  filter: saturate(0.9) contrast(1.02) brightness(0.92);
+}
+
+html[data-preview-theme="ledger"] .recipe-card > .p-6 > .flex.items-center.justify-center.w-16.h-16 {
+  display: none !important;
+}
+
+html[data-preview-theme] .recipe-card h3 {
+  color: var(--ink) !important;
+  font-family: var(--serif);
+  font-size: 1.32rem !important;
+  font-weight: 500 !important;
+  line-height: 1.05;
+}
+
+html[data-preview-theme] .recipe-card .rounded-full,
+html[data-preview-theme] .tag,
+html[data-preview-theme] .metadata-pill {
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--muted) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font: 400 10px/1.2 var(--mono);
+  letter-spacing: 0.02em;
+}
+
+html[data-preview-theme] .tag {
+  padding: 5px 8px !important;
+}
+
+html[data-preview-theme] .metadata-pill {
+  padding: 7px 10px !important;
+}
+
+html[data-preview-theme] #sort-controls label,
+html[data-preview-theme] #sort-controls select,
+html[data-preview-theme] #sort-controls button {
+  border-radius: 0 !important;
+  border-color: var(--line) !important;
+  color: var(--muted) !important;
+  background: transparent !important;
+  font-family: var(--mono);
+}
+
+html[data-preview-theme] main > div > .mb-8 h1 {
+  font-size: clamp(3rem, 6vw, 5.6rem) !important;
+}
+
+html[data-preview-theme] #start-cooking-btn,
+html[data-preview-theme] a[download] {
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 0 !important;
+  color: var(--ink) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html[data-preview-theme] #start-cooking-btn:hover,
+html[data-preview-theme] a[download]:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+html[data-preview-theme] main > div > .grid > div > .bg-white {
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-preview-theme] main > div > .grid h2,
+html[data-preview-theme] main > div > .grid h3,
+html[data-preview-theme] .text-orange-600,
+html[data-preview-theme] .dark .text-orange-600,
+html[data-preview-theme] .text-orange-700,
+html[data-preview-theme] .dark .text-orange-700 {
+  color: var(--accent) !important;
+}
+
+html[data-preview-theme] main > div > .grid h2 {
+  font-family: var(--serif);
+  font-weight: 500 !important;
+}
+
+html[data-preview-theme] main > div > .grid li.bg-gradient-to-r,
+html[data-preview-theme] .dark main > div > .grid li.bg-gradient-to-r {
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--ink) !important;
+  background: transparent !important;
+}
+
+html[data-preview-theme] main > div > .grid li.bg-gradient-to-r:last-child {
+  border-bottom: 1px solid var(--line) !important;
+}
+
+html[data-preview-theme="ledger"] main div[class*="col-span-2"] > .bg-white > ol:first-of-type > li:first-child {
+  border-top: 0 !important;
+}
+
+html[data-preview-theme="ledger"] main div[class*="col-span-2"] > .bg-white > ol:last-of-type > li:last-child {
+  border-bottom: 0 !important;
+}
+
+html[data-preview-theme] .step-number,
+html[data-preview-theme] .dark .step-number {
+  width: 26px !important;
+  height: 26px !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 50% !important;
+  color: var(--accent) !important;
+  background: transparent !important;
+  font: 500 11px/1 var(--mono);
+}
+
+html[data-preview-theme] .ingredient-badge,
+html[data-preview-theme] .cookware-badge,
+html[data-preview-theme] .timer-badge,
+html[data-preview-theme] .dark .ingredient-badge,
+html[data-preview-theme] .dark .cookware-badge,
+html[data-preview-theme] .dark .timer-badge {
+  padding: 1px 5px !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  color: var(--ink) !important;
+  background: var(--accent-soft) !important;
+  font-weight: 500 !important;
+  white-space: normal !important;
+}
+
+html[data-preview-theme] footer {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--faint) !important;
+  font-family: var(--mono);
+  font-size: 10px !important;
+  text-transform: uppercase;
+}
+
+html[data-preview-theme] footer a {
+  color: var(--muted) !important;
+}
+
+/* Warm, bookish, and deliberately calm. */
+html[data-preview-theme="ledger"] #recipes-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+
+html[data-preview-theme="ledger"] .recipe-card:has(> .h-48) {
+  display: grid !important;
+  grid-template-columns: minmax(120px, 0.78fr) minmax(0, 1.22fr);
+  min-height: 180px;
+}
+
+html[data-preview-theme="ledger"] .recipe-card > .h-48 {
+  height: 100% !important;
+  min-height: 180px;
+}
+
+html[data-preview-theme="ledger"] .recipe-card > .p-6 {
+  padding: 24px !important;
+}
+
+html[data-preview-theme="ledger"] #menu-content h1 + span {
+  padding: 5px 8px !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 0 !important;
+  color: var(--accent) !important;
+  background: transparent !important;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-preview-theme="ledger"] #menu-content .menu-section {
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+
+html[data-preview-theme="ledger"] #menu-content .menu-section-header,
+html[data-preview-theme="ledger"] .dark #menu-content .menu-section-header {
+  padding: 14px 20px !important;
+  border-bottom: 1px solid var(--line) !important;
+  color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+
+html[data-preview-theme="ledger"] #menu-content .menu-section-header h2 {
+  color: var(--accent) !important;
+  font-family: var(--serif);
+  font-size: 1.35rem !important;
+  font-weight: 500 !important;
+}
+
+html[data-preview-theme="ledger"] #menu-content .menu-section-body {
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+}
+
+html[data-preview-theme="ledger"] #menu-content .menu-section-body > div {
+  padding: 10px 0 !important;
+  border-top: 1px solid var(--line);
+}
+
+html[data-preview-theme="ledger"] #menu-content .menu-section-body > div:first-child {
+  padding-top: 0 !important;
+  border-top: 0;
+}
+
+html[data-preview-theme="ledger"] #menu-content .menu-section-body > div:last-child {
+  padding-bottom: 0 !important;
+}
+
+html[data-preview-theme="ledger"] #menu-content .menu-section-body a,
+html[data-preview-theme="ledger"] #menu-content .menu-section-body a.text-purple-600 {
+  color: var(--ink) !important;
+  text-decoration-color: var(--line-strong) !important;
+  text-underline-offset: 3px;
+}
+
+html[data-preview-theme="ledger"] #menu-content .menu-section-body a:hover,
+html[data-preview-theme="ledger"] #menu-content .menu-section-body a.text-purple-600:hover {
+  color: var(--accent) !important;
+  text-decoration-color: var(--accent) !important;
+}
+
+@media (min-width: 768px) {
+  html[data-preview-theme="ledger"] main > div > div.grid:has(> div[class*="col-span-1"]):has(> div[class*="col-span-2"]) {
+    display: grid !important;
+    grid-template-columns: minmax(250px, 0.72fr) minmax(0, 1.75fr) !important;
+    gap: 22px !important;
+    align-items: start;
+  }
+
+  html[data-preview-theme="ledger"] main > div > div.grid > div[class*="col-span-1"] {
+    grid-column: span 1 / span 1 !important;
+  }
+
+  html[data-preview-theme="ledger"] main > div > div.grid > div[class*="col-span-2"] {
+    grid-column: span 1 / span 1 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  html[data-preview-theme="ledger"] main > div > div.grid:has(> div[class*="col-span-1"]):has(> div[class*="col-span-2"]) {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 640px) {
+  html[data-preview-theme] .viewport {
+    width: min(100% - 20px, 86rem) !important;
+    padding-top: 10px !important;
+  }
+
+  html[data-preview-theme] .viewport > nav {
+    top: 6px;
+    margin-bottom: 34px !important;
+  }
+
+  html[data-preview-theme] .viewport > nav > div > div > a:first-child {
+    display: none !important;
+  }
+
+  html[data-preview-theme] #recipes-grid,
+  html[data-preview-theme="ledger"] #recipes-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  html[data-preview-theme="ledger"] .recipe-card:has(> .h-48) {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  html[data-preview-theme="ledger"] .recipe-card > .h-48 {
+    min-height: 150px;
+  }
+
+}

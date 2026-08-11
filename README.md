@@ -135,6 +135,9 @@ shopping list for a whole week
 with `cook shopping-list "plans/<file>.menu"`. Weekly Rainbow Plant Life meal plans are
 imported by the scheduled `rpl-weekly-meal-plan` Hermes job.
 
+The [Midnight Ledger](site/theme.css) theme is applied by
+[`site/build.sh`](site/build.sh) after CookCLI generates the site.
+
 ## Adding a recipe
 
 1. Create `<folder>/<Recipe Name>.cook` in the appropriate dish-type folder.
