@@ -20,7 +20,6 @@ if ((${#html_files[@]} == 0)); then
   exit 1
 fi
 
-SCRIPT_TAG="$script_tag" perl -0pi -e '
-  s/<html lang="en"/<html lang="en" data-preview-theme="ledger"/;
-  s|</body>|$ENV{SCRIPT_TAG}\n</body>|;
-' "${html_files[@]}"
+SCRIPT_TAG="$script_tag" perl -0pi -e \
+  's|</body>|$ENV{SCRIPT_TAG}\n</body>|' \
+  "${html_files[@]}"
