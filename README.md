@@ -7,6 +7,9 @@ and metadata.
 Recipes were imported from an Umami export (the original JSON lives in `umami/` for
 provenance) and converted to Cooklang with normalized metadata and full ingredient markup.
 
+Browse the generated recipe site at <https://ianseddon.github.io/cookbook/>. GitHub Actions
+validates the collection and publishes a fresh static site after every push to `main`.
+
 ## Structure
 
 Recipes are organized by **dish type** — each recipe has one obvious home. Cross-cutting
