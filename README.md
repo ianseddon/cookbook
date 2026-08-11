@@ -50,10 +50,10 @@ bash site/build.sh _site /cookbook
 
 [`site/build.sh`](site/build.sh) accepts the generated output directory and an optional
 base URL (default: `/cookbook`). It copies [`site/theme.css`](site/theme.css) and
-[`site/theme.js`](site/theme.js) into the generated assets, marks every generated page
-as a Ledger page, and injects the theme script using that base URL. The fixed theme
-hides CookCLI's light/dark controls and removes only its known decorative emoji; print
-styles switch back to a light, ink-saving layout.
+[`site/theme.js`](site/theme.js) into the generated assets and injects the theme script
+using that base URL. Midnight Ledger is always active; it hides CookCLI's light/dark
+controls and removes only its known decorative emoji. Print styles switch back to a
+light, ink-saving layout.
 
 ## Metadata convention
 

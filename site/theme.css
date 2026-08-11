@@ -11,8 +11,10 @@ html {
   --muted: #a29d92;
   --faint: #777269;
   --accent: #c8a568;
+  --accent-pressed: #a98853;
   --accent-soft: #2b251a;
   --danger: #d58a7f;
+  --danger-pressed: #ad665e;
   --danger-soft: #2c1c1a;
   --serif: "Newsreader", Iowan Old Style, Baskerville, Georgia, serif;
   --sans: "DM Sans", system-ui, sans-serif;
@@ -273,7 +275,16 @@ html #sort-controls button {
 }
 
 /* CookCLI server actions use compiled Tailwind colors rather than theme tokens. */
-html main :is(button, a)[class*="px-"][class*="py-"] {
+html:root
+  :where(
+    main
+      :is(button, a):not(
+        #sort-dir,
+        #start-cooking-btn,
+        [download],
+        [href*="/menu/"][href$=".html"]
+      )[class*="px-"][class*="py-"]
+  ) {
   border: 1px solid var(--line-strong) !important;
   border-radius: 0 !important;
   color: var(--ink) !important;
@@ -286,7 +297,16 @@ html main :is(button, a)[class*="px-"][class*="py-"] {
   text-transform: uppercase;
 }
 
-html main :is(button, a)[class*="px-"][class*="py-"]:hover {
+html:root
+  :where(
+    main
+      :is(button, a):not(
+        #sort-dir,
+        #start-cooking-btn,
+        [download],
+        [href*="/menu/"][href$=".html"]
+      )[class*="px-"][class*="py-"]:hover
+  ) {
   border-color: var(--accent) !important;
   color: var(--accent) !important;
   background: var(--accent-soft) !important;
@@ -294,79 +314,222 @@ html main :is(button, a)[class*="px-"][class*="py-"]:hover {
   transform: none !important;
 }
 
-html main :is(button, a)[class*="px-"][class*="py-"]:focus-visible {
+html:root
+  :where(
+    main
+      :is(button, a):not(
+        #sort-dir,
+        #start-cooking-btn,
+        [download],
+        [href*="/menu/"][href$=".html"]
+      )[class*="px-"][class*="py-"]:active
+  ) {
+  border-color: var(--accent) !important;
+  color: var(--canvas) !important;
+  background: var(--accent) !important;
+  transform: translateY(1px) !important;
+}
+
+html:root
+  :where(
+    main
+      :is(button, a):not(
+        #sort-dir,
+        #start-cooking-btn,
+        [download],
+        [href*="/menu/"][href$=".html"]
+      )[class*="px-"][class*="py-"]:focus-visible
+  ) {
   outline: 2px solid var(--accent) !important;
   outline-offset: 2px;
 }
 
-html main :is(button, a)[class*="px-"][class*="py-"]:disabled,
-html main :is(button, a)[class*="px-"][class*="py-"][aria-disabled="true"] {
+html:root
+  :where(
+    main
+      :is(button, a):not(
+        #sort-dir,
+        #start-cooking-btn,
+        [download],
+        [href*="/menu/"][href$=".html"]
+      )[class*="px-"][class*="py-"]:disabled,
+    main
+      :is(button, a):not(
+        #sort-dir,
+        #start-cooking-btn,
+        [download],
+        [href*="/menu/"][href$=".html"]
+      )[class*="px-"][class*="py-"][aria-disabled="true"]
+  ) {
   cursor: not-allowed;
   opacity: 0.45;
 }
 
-html
-  main
-  :is(button, a):is(
-    .bg-gradient-to-r,
-    [class^="bg-orange-"],
-    [class*=" bg-orange-"],
-    [class^="bg-green-"],
-    [class*=" bg-green-"],
-    [class^="bg-blue-"],
-    [class*=" bg-blue-"],
-    [class^="bg-purple-"],
-    [class*=" bg-purple-"]
-  )[class*="px-"][class*="py-"] {
+html:root
+  :where(
+    main
+      :is(button, a):not(
+        #sort-dir,
+        #start-cooking-btn,
+        [download],
+        [href*="/menu/"][href$=".html"]
+      ):is(
+        .bg-gradient-to-r,
+        [class^="bg-orange-"],
+        [class*=" bg-orange-"],
+        [class^="bg-green-"],
+        [class*=" bg-green-"],
+        [class^="bg-blue-"],
+        [class*=" bg-blue-"],
+        [class^="bg-purple-"],
+        [class*=" bg-purple-"]
+      )[class*="px-"][class*="py-"]
+  ) {
   border-color: var(--accent) !important;
   color: var(--canvas) !important;
   background: var(--accent) !important;
   background-image: none !important;
 }
 
-html
-  main
-  :is(button, a):is(
-    .bg-gradient-to-r,
-    [class^="bg-orange-"],
-    [class*=" bg-orange-"],
-    [class^="bg-green-"],
-    [class*=" bg-green-"],
-    [class^="bg-blue-"],
-    [class*=" bg-blue-"],
-    [class^="bg-purple-"],
-    [class*=" bg-purple-"]
-  )[class*="px-"][class*="py-"]:hover {
+html:root
+  :where(
+    main
+      :is(button, a):not(
+        #sort-dir,
+        #start-cooking-btn,
+        [download],
+        [href*="/menu/"][href$=".html"]
+      ):is(
+        .bg-gradient-to-r,
+        [class^="bg-orange-"],
+        [class*=" bg-orange-"],
+        [class^="bg-green-"],
+        [class*=" bg-green-"],
+        [class^="bg-blue-"],
+        [class*=" bg-blue-"],
+        [class^="bg-purple-"],
+        [class*=" bg-purple-"]
+      )[class*="px-"][class*="py-"]:hover
+  ) {
   border-color: var(--ink) !important;
   color: var(--canvas) !important;
   background: var(--ink) !important;
 }
 
-html
-  main
-  :is(button, a):is(
-    [class^="bg-red-"],
-    [class*=" bg-red-"],
-    [class^="text-red-"],
-    [class*=" text-red-"]
-  )[class*="px-"][class*="py-"] {
+html:root
+  :where(
+    main
+      :is(button, a):not(
+        #sort-dir,
+        #start-cooking-btn,
+        [download],
+        [href*="/menu/"][href$=".html"]
+      ):is(
+        .bg-gradient-to-r,
+        [class^="bg-orange-"],
+        [class*=" bg-orange-"],
+        [class^="bg-green-"],
+        [class*=" bg-green-"],
+        [class^="bg-blue-"],
+        [class*=" bg-blue-"],
+        [class^="bg-purple-"],
+        [class*=" bg-purple-"]
+      )[class*="px-"][class*="py-"]:active
+  ) {
+  border-color: var(--accent-pressed) !important;
+  color: var(--canvas) !important;
+  background: var(--accent-pressed) !important;
+}
+
+html:root
+  :where(
+    main
+      :is(button, a):is(
+        [class^="bg-red-"],
+        [class*=" bg-red-"],
+        [class^="text-red-"],
+        [class*=" text-red-"]
+      )[class*="px-"][class*="py-"]
+  ) {
   border-color: var(--danger) !important;
   color: var(--danger) !important;
   background: var(--danger-soft) !important;
   background-image: none !important;
 }
 
-html
-  main
-  :is(button, a):is(
-    [class^="bg-red-"],
-    [class*=" bg-red-"],
-    [class^="text-red-"],
-    [class*=" text-red-"]
-  )[class*="px-"][class*="py-"]:hover {
+html:root
+  :where(
+    main
+      :is(button, a):is(
+        [class^="bg-red-"],
+        [class*=" bg-red-"],
+        [class^="text-red-"],
+        [class*=" text-red-"]
+      )[class*="px-"][class*="py-"]:hover
+  ) {
   border-color: var(--danger) !important;
   color: var(--canvas) !important;
   background: var(--danger) !important;
+}
+
+html:root
+  :where(
+    main
+      :is(button, a):is(
+        [class^="bg-red-"],
+        [class*=" bg-red-"],
+        [class^="text-red-"],
+        [class*=" text-red-"]
+      )[class*="px-"][class*="py-"]:active
+  ) {
+  border-color: var(--danger-pressed) !important;
+  color: var(--canvas) !important;
+  background: var(--danger-pressed) !important;
+}
+
+html:root
+  :where(
+    main
+      :is(button, a):is(
+        [class^="bg-red-"],
+        [class*=" bg-red-"],
+        [class^="text-red-"],
+        [class*=" text-red-"]
+      )[class*="px-"][class*="py-"]:focus-visible
+  ) {
+  outline-color: var(--danger) !important;
+}
+
+html main button:is(.edit-btn, .delete-btn) {
+  display: inline-grid !important;
+  width: 1.5rem !important;
+  height: 1.5rem !important;
+  padding: 0 !important;
+  place-items: center;
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+html main .pantry-item .opacity-0:focus-within {
+  opacity: 1 !important;
+}
+
+html main button:is(.edit-btn, .delete-btn):disabled,
+html main button:is(.edit-btn, .delete-btn)[aria-disabled="true"],
+html
+  main
+  button:is([class^="text-red-"], [class*=" text-red-"]):not(
+    [class*="px-"]
+  ):disabled,
+html
+  main
+  button:is([class^="text-red-"], [class*=" text-red-"]):not(
+    [class*="px-"]
+  )[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 
 html
@@ -387,6 +550,28 @@ html main button.delete-btn:hover {
   background: var(--danger-soft) !important;
 }
 
+html
+  main
+  button:is([class^="text-red-"], [class*=" text-red-"]):not(
+    [class*="px-"]
+  ):active,
+html main button.delete-btn:active {
+  border-color: var(--danger-pressed) !important;
+  color: var(--canvas) !important;
+  background: var(--danger-pressed) !important;
+  transform: translateY(1px) !important;
+}
+
+html
+  main
+  button:is([class^="text-red-"], [class*=" text-red-"]):not(
+    [class*="px-"]
+  ):focus-visible,
+html main button.delete-btn:focus-visible {
+  outline: 2px solid var(--danger) !important;
+  outline-offset: 2px;
+}
+
 html main button.edit-btn {
   color: var(--accent) !important;
   background: transparent !important;
@@ -395,6 +580,18 @@ html main button.edit-btn {
 html main button.edit-btn:hover {
   color: var(--ink) !important;
   background: var(--accent-soft) !important;
+}
+
+html main button.edit-btn:active {
+  border-color: var(--accent-pressed) !important;
+  color: var(--canvas) !important;
+  background: var(--accent-pressed) !important;
+  transform: translateY(1px) !important;
+}
+
+html main button.edit-btn:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
 }
 
 html main > div > .mb-8 h1 {
@@ -641,7 +838,6 @@ html #menu-content .menu-section-body a.text-purple-600:hover {
     display: none !important;
   }
 
-  html #recipes-grid,
   html #recipes-grid {
     grid-template-columns: 1fr !important;
   }
