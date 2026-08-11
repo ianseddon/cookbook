@@ -29,8 +29,31 @@ attributes (meal-prep, instant-pot, source cookbook, key ingredients) are captur
 ├── plans/              .menu meal-plan files (weekly plans referencing recipes)
 ├── config/
 │   └── aisle.conf      shopping-list aisle grouping (with synonyms)
+├── site/               Midnight Ledger assets and post-build script
 └── umami/              raw JSON export (source of truth / provenance)
 ```
+
+## Website
+
+The [GitHub Pages workflow](.github/workflows/pages.yml) validates the recipes, builds
+the static site with CookCLI 0.33.0, applies the Midnight Ledger theme, and deploys it
+after each push to `main`. To reproduce the build locally:
+
+```sh
+cook build web _site \
+  --base-url /cookbook/ \
+  --lang en-US \
+  --sitemap https://ianseddon.github.io/cookbook/ \
+  --repo-url https://github.com/ianseddon/cookbook
+bash site/build.sh _site /cookbook
+```
+
+[`site/build.sh`](site/build.sh) accepts the generated output directory and an optional
+base URL (default: `/cookbook`). It copies [`site/theme.css`](site/theme.css) and
+[`site/theme.js`](site/theme.js) into the generated assets, marks every generated page
+as a Ledger page, and injects the theme script using that base URL. The fixed theme
+hides CookCLI's light/dark controls and removes only its known decorative emoji; print
+styles switch back to a light, ink-saving layout.
 
 ## Metadata convention
 
