@@ -274,7 +274,11 @@ html #sort-controls button {
   font-family: var(--mono);
 }
 
-/* CookCLI server actions use compiled Tailwind colors rather than theme tokens. */
+/*
+ * CookCLI server actions use compiled Tailwind colors rather than theme tokens.
+ * The Preferences nav link identifies server output; exclusions preserve the static
+ * sort, download, and menu-link treatments above and below this block.
+ */
 html:root
   :where(
     body:has(.viewport > nav a[href$="/preferences"])

@@ -52,8 +52,12 @@ bash site/build.sh _site /cookbook
 base URL (default: `/cookbook`). It copies [`site/theme.css`](site/theme.css) and
 [`site/theme.js`](site/theme.js) into the generated assets and injects the theme script
 using that base URL. Midnight Ledger is always active; it hides CookCLI's light/dark
-controls and removes only its known decorative emoji. Print styles switch back to a
-light, ink-saving layout.
+controls and removes only its known decorative emoji. On CookCLI server pages, it also
+themes actions in recipe listings, shopping lists, pantry, preferences, new-recipe,
+editor, and recipe views. Primary, secondary, outlined, and destructive actions retain
+distinct hover, pressed, keyboard-focus, and disabled states; static recipe and menu
+links keep their existing styling, and desktop and mobile layouts remain unchanged.
+Print styles switch back to a light, ink-saving layout.
 
 ## Metadata convention
 
