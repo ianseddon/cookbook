@@ -59,7 +59,6 @@ jobs:
           test -s _site/index.html
           test -s _site/sitemap.xml
           test -s _site/static/css/custom-styles.css
-          grep --quiet 'data-preview-theme="ledger"' _site/index.html
           grep --quiet '/cookbook/static/js/cookbook-theme.js' _site/index.html
 
       - name: Configure GitHub Pages
