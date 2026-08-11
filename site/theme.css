@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap");
 
 /* Midnight Ledger overrides for CookCLI's generated markup. */
 html[data-preview-theme] {
@@ -228,7 +228,10 @@ html[data-preview-theme] .recipe-card:hover img {
   filter: saturate(0.9) contrast(1.02) brightness(0.92);
 }
 
-html[data-preview-theme="ledger"] .recipe-card > .p-6 > .flex.items-center.justify-center.w-16.h-16 {
+html[data-preview-theme="ledger"]
+  .recipe-card
+  > .p-6
+  > .flex.items-center.justify-center.w-16.h-16 {
   display: none !important;
 }
 
@@ -326,11 +329,21 @@ html[data-preview-theme] main > div > .grid li.bg-gradient-to-r:last-child {
   border-bottom: 1px solid var(--line) !important;
 }
 
-html[data-preview-theme="ledger"] main div[class*="col-span-2"] > .bg-white > ol:first-of-type > li:first-child {
+html[data-preview-theme="ledger"]
+  main
+  div[class*="col-span-2"]
+  > .bg-white
+  > ol:first-of-type
+  > li:first-child {
   border-top: 0 !important;
 }
 
-html[data-preview-theme="ledger"] main div[class*="col-span-2"] > .bg-white > ol:last-of-type > li:last-child {
+html[data-preview-theme="ledger"]
+  main
+  div[class*="col-span-2"]
+  > .bg-white
+  > ol:last-of-type
+  > li:last-child {
   border-bottom: 0 !important;
 }
 
@@ -438,47 +451,73 @@ html[data-preview-theme="ledger"] #menu-content .menu-section-body > div {
   border-top: 1px solid var(--line);
 }
 
-html[data-preview-theme="ledger"] #menu-content .menu-section-body > div:first-child {
+html[data-preview-theme="ledger"]
+  #menu-content
+  .menu-section-body
+  > div:first-child {
   padding-top: 0 !important;
   border-top: 0;
 }
 
-html[data-preview-theme="ledger"] #menu-content .menu-section-body > div:last-child {
+html[data-preview-theme="ledger"]
+  #menu-content
+  .menu-section-body
+  > div:last-child {
   padding-bottom: 0 !important;
 }
 
 html[data-preview-theme="ledger"] #menu-content .menu-section-body a,
-html[data-preview-theme="ledger"] #menu-content .menu-section-body a.text-purple-600 {
+html[data-preview-theme="ledger"]
+  #menu-content
+  .menu-section-body
+  a.text-purple-600 {
   color: var(--ink) !important;
   text-decoration-color: var(--line-strong) !important;
   text-underline-offset: 3px;
 }
 
 html[data-preview-theme="ledger"] #menu-content .menu-section-body a:hover,
-html[data-preview-theme="ledger"] #menu-content .menu-section-body a.text-purple-600:hover {
+html[data-preview-theme="ledger"]
+  #menu-content
+  .menu-section-body
+  a.text-purple-600:hover {
   color: var(--accent) !important;
   text-decoration-color: var(--accent) !important;
 }
 
 @media (min-width: 768px) {
-  html[data-preview-theme="ledger"] main > div > div.grid:has(> div[class*="col-span-1"]):has(> div[class*="col-span-2"]) {
+  html[data-preview-theme="ledger"]
+    main
+    > div
+    > div.grid:has(> div[class*="col-span-1"]):has(> div[class*="col-span-2"]) {
     display: grid !important;
     grid-template-columns: minmax(250px, 0.72fr) minmax(0, 1.75fr) !important;
     gap: 22px !important;
     align-items: start;
   }
 
-  html[data-preview-theme="ledger"] main > div > div.grid > div[class*="col-span-1"] {
+  html[data-preview-theme="ledger"]
+    main
+    > div
+    > div.grid
+    > div[class*="col-span-1"] {
     grid-column: span 1 / span 1 !important;
   }
 
-  html[data-preview-theme="ledger"] main > div > div.grid > div[class*="col-span-2"] {
+  html[data-preview-theme="ledger"]
+    main
+    > div
+    > div.grid
+    > div[class*="col-span-2"] {
     grid-column: span 1 / span 1 !important;
   }
 }
 
 @media (max-width: 767px) {
-  html[data-preview-theme="ledger"] main > div > div.grid:has(> div[class*="col-span-1"]):has(> div[class*="col-span-2"]) {
+  html[data-preview-theme="ledger"]
+    main
+    > div
+    > div.grid:has(> div[class*="col-span-1"]):has(> div[class*="col-span-2"]) {
     grid-template-columns: 1fr !important;
   }
 }
@@ -510,7 +549,6 @@ html[data-preview-theme="ledger"] #menu-content .menu-section-body a.text-purple
   html[data-preview-theme="ledger"] .recipe-card > .h-48 {
     min-height: 150px;
   }
-
 }
 
 @media print {
@@ -549,7 +587,10 @@ html[data-preview-theme="ledger"] #menu-content .menu-section-body a.text-purple
     font-size: 1.5rem !important;
   }
 
-  html[data-preview-theme="ledger"] main > div > div.grid:has(> div[class*="col-span-1"]):has(> div[class*="col-span-2"]) {
+  html[data-preview-theme="ledger"]
+    main
+    > div
+    > div.grid:has(> div[class*="col-span-1"]):has(> div[class*="col-span-2"]) {
     display: block !important;
     grid-template-columns: 1fr !important;
   }
