@@ -277,328 +277,182 @@ html #sort-controls button {
 /* CookCLI server actions use compiled Tailwind colors rather than theme tokens. */
 html:root
   :where(
-    main
+    body:has(a[href$="/preferences"])
+      main
       :is(button, a):not(
         #sort-dir,
-        #start-cooking-btn,
         [download],
         [href*="/menu/"][href$=".html"]
-      )[class*="px-"][class*="py-"]
+      )[class*="px-"][class*="py-"],
+    body:has(a[href$="/preferences"])
+      nav
+      a[href$="/preferences"][class~="md:inline-flex"]
   ) {
-  border: 1px solid var(--line-strong) !important;
+  --control-border-color: var(--line-strong);
+  --control-color: var(--ink);
+  --control-background: var(--surface);
+  --control-focus-color: var(--accent);
+  --control-transform: none;
+  --control-hover-border-color: var(--accent);
+  --control-hover-color: var(--accent);
+  --control-hover-background: var(--accent-soft);
+  --control-pressed-border-color: var(--accent);
+  --control-pressed-color: var(--canvas);
+  --control-pressed-background: var(--accent);
+
+  border: 1px solid var(--control-border-color) !important;
   border-radius: 0 !important;
-  color: var(--ink) !important;
-  background: var(--surface) !important;
+  color: var(--control-color) !important;
+  background: var(--control-background) !important;
   background-image: none !important;
   box-shadow: none !important;
-  transform: none !important;
+  transform: var(--control-transform) !important;
   font: 500 11px/1 var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
 
-html:root
-  :where(
-    main
-      :is(button, a):not(
-        #sort-dir,
-        #start-cooking-btn,
-        [download],
-        [href*="/menu/"][href$=".html"]
-      )[class*="px-"][class*="py-"]:hover
+  &:not(:disabled):not([aria-disabled="true"]) {
+    &:hover {
+      --control-border-color: var(--control-hover-border-color);
+      --control-color: var(--control-hover-color);
+      --control-background: var(--control-hover-background);
+    }
+
+    &:active {
+      --control-border-color: var(--control-pressed-border-color);
+      --control-color: var(--control-pressed-color);
+      --control-background: var(--control-pressed-background);
+      --control-transform: translateY(1px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--control-focus-color) !important;
+    outline-offset: 2px;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  &:is([class~="border"], [class~="border-2"]):where(
+      [class~="bg-white"],
+      :not([class^="bg-"]):not([class*=" bg-"])
+    ) {
+    --control-background: transparent;
+  }
+
+  &:is(
+    .bg-gradient-to-r,
+    [class^="bg-orange-"],
+    [class*=" bg-orange-"],
+    [class^="bg-green-"],
+    [class*=" bg-green-"],
+    [class^="bg-blue-"],
+    [class*=" bg-blue-"],
+    [class^="bg-purple-"],
+    [class*=" bg-purple-"]
   ) {
-  border-color: var(--accent) !important;
-  color: var(--accent) !important;
-  background: var(--accent-soft) !important;
-  background-image: none !important;
-  transform: none !important;
-}
+    --control-border-color: var(--accent);
+    --control-color: var(--canvas);
+    --control-background: var(--accent);
+    --control-hover-border-color: var(--ink);
+    --control-hover-color: var(--canvas);
+    --control-hover-background: var(--ink);
+    --control-pressed-border-color: var(--accent-pressed);
+    --control-pressed-background: var(--accent-pressed);
+  }
 
-html:root
-  :where(
-    main
-      :is(button, a):not(
-        #sort-dir,
-        #start-cooking-btn,
-        [download],
-        [href*="/menu/"][href$=".html"]
-      )[class*="px-"][class*="py-"]:active
+  &:is(
+    [class^="bg-red-"],
+    [class*=" bg-red-"],
+    [class^="text-red-"],
+    [class*=" text-red-"]
   ) {
-  border-color: var(--accent) !important;
-  color: var(--canvas) !important;
-  background: var(--accent) !important;
-  transform: translateY(1px) !important;
+    --control-border-color: var(--danger);
+    --control-color: var(--danger);
+    --control-background: var(--danger-soft);
+    --control-focus-color: var(--danger);
+    --control-hover-border-color: var(--danger);
+    --control-hover-color: var(--canvas);
+    --control-hover-background: var(--danger);
+    --control-pressed-border-color: var(--danger-pressed);
+    --control-pressed-background: var(--danger-pressed);
+  }
 }
 
-html:root
+html
+  main
   :where(
-    main
-      :is(button, a):not(
-        #sort-dir,
-        #start-cooking-btn,
-        [download],
-        [href*="/menu/"][href$=".html"]
-      )[class*="px-"][class*="py-"]:focus-visible
+    button.edit-btn,
+    button.delete-btn,
+    button:is([class^="text-red-"], [class*=" text-red-"]):not([class*="px-"])
   ) {
-  outline: 2px solid var(--accent) !important;
-  outline-offset: 2px;
-}
+  --utility-control-color: var(--danger);
+  --utility-control-hover-color: var(--ink);
+  --utility-control-hover-background: var(--danger-soft);
+  --utility-control-pressed-color: var(--danger-pressed);
+  --utility-control-focus-color: var(--danger);
 
-html:root
-  :where(
-    main
-      :is(button, a):not(
-        #sort-dir,
-        #start-cooking-btn,
-        [download],
-        [href*="/menu/"][href$=".html"]
-      )[class*="px-"][class*="py-"]:disabled,
-    main
-      :is(button, a):not(
-        #sort-dir,
-        #start-cooking-btn,
-        [download],
-        [href*="/menu/"][href$=".html"]
-      )[class*="px-"][class*="py-"][aria-disabled="true"]
-  ) {
-  cursor: not-allowed;
-  opacity: 0.45;
-}
+  color: var(--utility-control-color) !important;
+  background: transparent !important;
 
-html:root
-  :where(
-    main
-      :is(button, a):not(
-        #sort-dir,
-        #start-cooking-btn,
-        [download],
-        [href*="/menu/"][href$=".html"]
-      ):is(
-        .bg-gradient-to-r,
-        [class^="bg-orange-"],
-        [class*=" bg-orange-"],
-        [class^="bg-green-"],
-        [class*=" bg-green-"],
-        [class^="bg-blue-"],
-        [class*=" bg-blue-"],
-        [class^="bg-purple-"],
-        [class*=" bg-purple-"]
-      )[class*="px-"][class*="py-"]
-  ) {
-  border-color: var(--accent) !important;
-  color: var(--canvas) !important;
-  background: var(--accent) !important;
-  background-image: none !important;
-}
+  &:is(.edit-btn, .delete-btn) {
+    display: inline-grid !important;
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+    padding: 0 !important;
+    place-items: center;
+    border: 1px solid transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
 
-html:root
-  :where(
-    main
-      :is(button, a):not(
-        #sort-dir,
-        #start-cooking-btn,
-        [download],
-        [href*="/menu/"][href$=".html"]
-      ):is(
-        .bg-gradient-to-r,
-        [class^="bg-orange-"],
-        [class*=" bg-orange-"],
-        [class^="bg-green-"],
-        [class*=" bg-green-"],
-        [class^="bg-blue-"],
-        [class*=" bg-blue-"],
-        [class^="bg-purple-"],
-        [class*=" bg-purple-"]
-      )[class*="px-"][class*="py-"]:hover
-  ) {
-  border-color: var(--ink) !important;
-  color: var(--canvas) !important;
-  background: var(--ink) !important;
-}
+  &.edit-btn {
+    --utility-control-color: var(--accent);
+    --utility-control-hover-background: var(--accent-soft);
+    --utility-control-pressed-color: var(--accent-pressed);
+    --utility-control-focus-color: var(--accent);
+  }
 
-html:root
-  :where(
-    main
-      :is(button, a):not(
-        #sort-dir,
-        #start-cooking-btn,
-        [download],
-        [href*="/menu/"][href$=".html"]
-      ):is(
-        .bg-gradient-to-r,
-        [class^="bg-orange-"],
-        [class*=" bg-orange-"],
-        [class^="bg-green-"],
-        [class*=" bg-green-"],
-        [class^="bg-blue-"],
-        [class*=" bg-blue-"],
-        [class^="bg-purple-"],
-        [class*=" bg-purple-"]
-      )[class*="px-"][class*="py-"]:active
-  ) {
-  border-color: var(--accent-pressed) !important;
-  color: var(--canvas) !important;
-  background: var(--accent-pressed) !important;
-}
+  &:not(:disabled):not([aria-disabled="true"]) {
+    &:hover {
+      color: var(--utility-control-hover-color) !important;
+      background: var(--utility-control-hover-background) !important;
+    }
 
-html:root
-  :where(
-    main
-      :is(button, a):is(
-        [class^="bg-red-"],
-        [class*=" bg-red-"],
-        [class^="text-red-"],
-        [class*=" text-red-"]
-      )[class*="px-"][class*="py-"]
-  ) {
-  border-color: var(--danger) !important;
-  color: var(--danger) !important;
-  background: var(--danger-soft) !important;
-  background-image: none !important;
-}
+    &:active {
+      border-color: var(--utility-control-pressed-color) !important;
+      color: var(--canvas) !important;
+      background: var(--utility-control-pressed-color) !important;
+      transform: translateY(1px) !important;
+    }
+  }
 
-html:root
-  :where(
-    main
-      :is(button, a):is(
-        [class^="bg-red-"],
-        [class*=" bg-red-"],
-        [class^="text-red-"],
-        [class*=" text-red-"]
-      )[class*="px-"][class*="py-"]:hover
-  ) {
-  border-color: var(--danger) !important;
-  color: var(--canvas) !important;
-  background: var(--danger) !important;
-}
+  &:focus-visible {
+    outline: 2px solid var(--utility-control-focus-color) !important;
+    outline-offset: 2px;
+  }
 
-html:root
-  :where(
-    main
-      :is(button, a):is(
-        [class^="bg-red-"],
-        [class*=" bg-red-"],
-        [class^="text-red-"],
-        [class*=" text-red-"]
-      )[class*="px-"][class*="py-"]:active
-  ) {
-  border-color: var(--danger-pressed) !important;
-  color: var(--canvas) !important;
-  background: var(--danger-pressed) !important;
-}
-
-html:root
-  :where(
-    main
-      :is(button, a):is(
-        [class^="bg-red-"],
-        [class*=" bg-red-"],
-        [class^="text-red-"],
-        [class*=" text-red-"]
-      )[class*="px-"][class*="py-"]:focus-visible
-  ) {
-  outline-color: var(--danger) !important;
-}
-
-html main button:is(.edit-btn, .delete-btn) {
-  display: inline-grid !important;
-  width: 1.5rem !important;
-  height: 1.5rem !important;
-  padding: 0 !important;
-  place-items: center;
-  border: 1px solid transparent !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  transform: none !important;
+  &:disabled,
+  &[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
 }
 
 html main .pantry-item .opacity-0:focus-within {
   opacity: 1 !important;
 }
 
-html main button:is(.edit-btn, .delete-btn):disabled,
-html main button:is(.edit-btn, .delete-btn)[aria-disabled="true"],
-html
-  main
-  button:is([class^="text-red-"], [class*=" text-red-"]):not(
-    [class*="px-"]
-  ):disabled,
-html
-  main
-  button:is([class^="text-red-"], [class*=" text-red-"]):not(
-    [class*="px-"]
-  )[aria-disabled="true"] {
-  cursor: not-allowed;
-  opacity: 0.45;
-}
-
-html
-  main
-  button:is([class^="text-red-"], [class*=" text-red-"]):not([class*="px-"]),
-html main button.delete-btn {
-  color: var(--danger) !important;
-  background: transparent !important;
-}
-
-html
-  main
-  button:is([class^="text-red-"], [class*=" text-red-"]):not(
-    [class*="px-"]
-  ):hover,
-html main button.delete-btn:hover {
-  color: var(--ink) !important;
-  background: var(--danger-soft) !important;
-}
-
-html
-  main
-  button:is([class^="text-red-"], [class*=" text-red-"]):not(
-    [class*="px-"]
-  ):active,
-html main button.delete-btn:active {
-  border-color: var(--danger-pressed) !important;
-  color: var(--canvas) !important;
-  background: var(--danger-pressed) !important;
-  transform: translateY(1px) !important;
-}
-
-html
-  main
-  button:is([class^="text-red-"], [class*=" text-red-"]):not(
-    [class*="px-"]
-  ):focus-visible,
-html main button.delete-btn:focus-visible {
-  outline: 2px solid var(--danger) !important;
-  outline-offset: 2px;
-}
-
-html main button.edit-btn {
-  color: var(--accent) !important;
-  background: transparent !important;
-}
-
-html main button.edit-btn:hover {
-  color: var(--ink) !important;
-  background: var(--accent-soft) !important;
-}
-
-html main button.edit-btn:active {
-  border-color: var(--accent-pressed) !important;
-  color: var(--canvas) !important;
-  background: var(--accent-pressed) !important;
-  transform: translateY(1px) !important;
-}
-
-html main button.edit-btn:focus-visible {
-  outline: 2px solid var(--accent) !important;
-  outline-offset: 2px;
-}
-
 html main > div > .mb-8 h1 {
   font-size: clamp(3rem, 6vw, 5.6rem) !important;
 }
 
-html #start-cooking-btn,
+html body:not(:has(a[href$="/preferences"])) #start-cooking-btn,
 html a[download] {
   border: 1px solid var(--line-strong) !important;
   border-radius: 0 !important;
@@ -610,7 +464,7 @@ html a[download] {
   text-transform: uppercase;
 }
 
-html #start-cooking-btn:hover,
+html body:not(:has(a[href$="/preferences"])) #start-cooking-btn:hover,
 html a[download]:hover {
   border-color: var(--accent) !important;
   color: var(--accent) !important;
