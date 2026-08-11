@@ -22,7 +22,7 @@ attributes (meal-prep, instant-pot, source cookbook, key ingredients) are captur
 ├── sides/              fritters, kimchi, rice, potatoes, croquettes
 ├── pasta/              pasta dishes, sauces, lasagne, mac & cheese
 ├── desserts/           bars, brownies, teacakes, banana bread
-├── basics/             sauces, dressings, condiments, broths, staples
+├── components/             sauces, dressings, condiments, broths, staples
 ├── plans/              .menu meal-plan files (weekly plans referencing recipes)
 ├── config/
 │   └── aisle.conf      shopping-list aisle grouping (with synonyms)
