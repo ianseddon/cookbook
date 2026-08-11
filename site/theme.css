@@ -72,7 +72,7 @@ html .dark .border-purple-200 {
   border-color: var(--line) !important;
 }
 
-html a {
+html:root a {
   color: inherit;
 }
 
@@ -277,15 +277,16 @@ html #sort-controls button {
 /* CookCLI server actions use compiled Tailwind colors rather than theme tokens. */
 html:root
   :where(
-    body:has(a[href$="/preferences"])
+    body:has(.viewport > nav a[href$="/preferences"])
       main
       :is(button, a):not(
         #sort-dir,
         [download],
         [href*="/menu/"][href$=".html"]
       )[class*="px-"][class*="py-"],
-    body:has(a[href$="/preferences"])
-      nav
+    body:has(.viewport > nav a[href$="/preferences"])
+      .viewport
+      > nav
       a[href$="/preferences"][class~="md:inline-flex"]
   ) {
   --control-border-color: var(--line-strong);
@@ -452,7 +453,9 @@ html main > div > .mb-8 h1 {
   font-size: clamp(3rem, 6vw, 5.6rem) !important;
 }
 
-html body:not(:has(a[href$="/preferences"])) #start-cooking-btn,
+html
+  body:not(:has(.viewport > nav a[href$="/preferences"]))
+  #start-cooking-btn,
 html a[download] {
   border: 1px solid var(--line-strong) !important;
   border-radius: 0 !important;
@@ -464,7 +467,9 @@ html a[download] {
   text-transform: uppercase;
 }
 
-html body:not(:has(a[href$="/preferences"])) #start-cooking-btn:hover,
+html
+  body:not(:has(.viewport > nav a[href$="/preferences"]))
+  #start-cooking-btn:hover,
 html a[download]:hover {
   border-color: var(--accent) !important;
   color: var(--accent) !important;
